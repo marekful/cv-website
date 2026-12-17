@@ -19,6 +19,7 @@ services:
           cpus: '0.02'
           memory: 6M
     volumes:
-      - ./logs/:/var/lib/nginx/logs/
+      - ./logs/error.log:/var/lib/nginx/logs/error.log
+      - ./logs/access.log:/var/lib/nginx/logs/access.log
     tmpfs:
       - /var/lib/nginx/tmp/
