@@ -22,4 +22,4 @@ services:
       - ./logs/error.log:/var/lib/nginx/logs/error.log
       - ./logs/access.log:/var/lib/nginx/logs/access.log
     tmpfs:
-      - /var/lib/nginx/tmp/
+      - /var/lib/nginx/tmp/:mode=770,uid=100,gid=1000
