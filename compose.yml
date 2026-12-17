@@ -2,6 +2,7 @@ services:
   app:
     #image: marekful/cv-website:build-and-deploy
     restart: unless-stopped
+    user: 1000
     ports:
       - "10.0.0.83:9080:80"
     build: .
@@ -17,3 +18,7 @@ services:
         reservations:
           cpus: '0.02'
           memory: 6M
+    volumes:
+      - ./logs/:/var/lib/nginx/logs/
+    tmpfs:
+      - /var/lib/nginx/tmp/
